@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie — Cocktail Bar Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="76x76" href="img/maitred.PNG">
+    <link rel="icon" type="image/png" href="img/maitred.PNG">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --primary: #FFD700;
+            --text: #fff;
+            --muted: #888
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden
+        }
+
+        /* HEADER */
+        .gallery-header {
+            padding: 5rem 1.5rem 3rem;
+            text-align: center
+        }
+
+        .gallery-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            color: var(--primary);
+            font-weight: 800
+        }
+
+        .gallery-header p {
+            max-width: 720px;
+            margin: 1rem auto 0;
+            color: var(--muted)
+        }
+
+        /* GRID */
+        .gallery-grid {
+            max-width: 1400px;
+            margin: auto;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        @media(max-width:1024px) {
+            .gallery-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* ITEM */
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            background: #000;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .8s ease, transform .8s ease
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease
+        }
+
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 80%, rgba(255, 215, 0, .25), transparent 60%);
+            opacity: 0;
+            transition: opacity .6s ease
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.12)
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .95);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000
+        }
+
+        .lightbox.active {
+            display: flex
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoomIn .4s ease
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer
+        }
+
+        .lightbox-close:hover {
+            opacity: .6
+        }
+
+        /* BACK */
+        .back-btn {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 2000
+        }
+
+        .back-btn a {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: .3s
+        }
+
+        .back-btn a:hover {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.12)
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(.9)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <section class="gallery-header">
+        <h1>Galerie</h1>
+        <p>Chaque image raconte une expérience. Élégance et précision.</p>
+    </section>
+
+    <!-- GRID -->
+    <section class="gallery-grid" id="galleryGrid"></section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">
+            <i class="fas fa-xmark"></i>
+        </span>
+        <img id="lightboxImg">
+    </div>
+
+    <!-- BACK -->
+    <div class="back-btn">
+        <a href="index.html"><i class="fas fa-chevron-left"></i></a>
+    </div>
+
+    <!-- FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+        /* FIREBASE CONFIG */
+        initializeApp({
+            apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+            authDomain: "barmaitred-fb7a6.firebaseapp.com",
+            databaseURL: "https://barmaitred-fb7a6-default-rtdb.firebaseio.com",
+            projectId: "barmaitred-fb7a6"
+        });
+        const db = getDatabase();
+
+        /* LOAD GALLERY */
+        const grid = document.getElementById("galleryGrid");
+
+        onValue(ref(db, "gallery"), snap => {
+            grid.innerHTML = "";
+            snap.forEach(child => {
+                const g = child.val();
+                const div = document.createElement("div");
+                div.className = "gallery-item";
+                div.innerHTML = `<img src="${g.image}">`;
+                grid.appendChild(div);
+
+                observer.observe(div);
+
+                div.addEventListener("click", () => {
+                    lightboxImg.src = g.image;
+                    lightbox.classList.add("active");
+                });
+            });
+        });
+
+        /* SCROLL REVEAL */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add("visible");
+            });
+        }, { threshold: .2 });
+
+        /* LIGHTBOX */
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        window.closeLightbox = () => lightbox.classList.remove("active");
+
+        lightbox.addEventListener("click", e => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    </script>
+
+</body>
+
+</html>

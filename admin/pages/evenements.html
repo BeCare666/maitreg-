@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Évènements | Bar Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../img/maitred.PNG">
+    <link rel="icon" type="image/png" href="../../img/maitred.PNG">
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: #fff;
+            font-family: Inter
+        }
+
+        header {
+            padding: 2rem;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        h1 {
+            color: #FFD700
+        }
+
+        button {
+            background: #FFD700;
+            border: none;
+            padding: .7rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        main {
+            padding: 2rem
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #222;
+            vertical-align: top
+        }
+
+        th {
+            color: #aaa;
+            font-size: .85rem
+        }
+
+        td img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px
+        }
+
+        .desc {
+            max-width: 420px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #bbb
+        }
+
+        .tags span {
+            font-size: .65rem;
+            padding: .25rem .5rem;
+            background: rgba(255, 215, 0, .15);
+            color: #FFD700;
+            margin-right: 6px;
+            display: inline-block;
+            border-radius: 6px
+        }
+
+        .actions i {
+            cursor: pointer;
+            margin-right: 14px;
+            font-size: 1.1rem
+        }
+
+        .actions i:hover {
+            color: #FFD700
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999
+        }
+
+        .modal.show {
+            display: flex
+        }
+
+        .modal-box {
+            background: #121212;
+            border-radius: 18px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, .7);
+            animation: fadeUp .25s ease
+        }
+
+        .modal-box h2 {
+            color: #FFD700;
+            margin-bottom: 1.2rem
+        }
+
+        .modal-box input,
+        .modal-box textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #222;
+            color: #fff;
+            padding: .8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end
+        }
+
+        .cancel {
+            background: #333;
+            color: #aaa
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Évènements</h1>
+        <button onclick="openCreate()">+ Ajouter</button>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Titre</th>
+                    <th>Description</th>
+                    <th>Tags</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="eventsTable"></tbody>
+        </table>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2 id="modalTitle">Nouvel évènement</h2>
+
+            <input id="titleInput" placeholder="Titre">
+            <textarea id="descInput" rows="4" placeholder="Description"></textarea>
+            <input id="tagsInput" placeholder="Tags (séparés par des virgules)">
+            <input type="file" id="imgInput" accept="image/*">
+
+            <div class="modal-actions">
+                <button class="cancel" onclick="closeModal()">Annuler</button>
+                <button onclick="saveEvent()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    <style>
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #0f172a;
+            /* ou blanc / dark selon ton thème */
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #cb0c9f;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <!-- BACK BUTTON -->
+    <div class="back-btn">
+        <a href="dashboard.html" aria-label="Retour">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+    </div>
+    <style>
+        /* ================= BACK BUTTON ================= */
+        .back-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+        }
+
+        .back-btn a {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--glass);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn a:hover {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.15);
+        }
+    </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getDatabase, ref, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+        /* FIREBASE */
+        initializeApp({
+            apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+            authDomain: "barmaitred-fb7a6.firebaseapp.com",
+            databaseURL: "https://barmaitred-fb7a6-default-rtdb.firebaseio.com",
+            projectId: "barmaitred-fb7a6"
+        });
+        const auth = getAuth();
+        const db = getDatabase();
+
+        let editId = null;
+
+        /* AUTH */
+        onAuthStateChanged(auth, user => {
+            if (!user) location.href = "sign-in.html";
+            loadEvents();
+        });
+
+        /* LOAD */
+        function loadEvents() {
+            const p = document.getElementById("preloader");
+            if (p) p.remove();
+            onValue(ref(db, "events"), snap => {
+                eventsTable.innerHTML = "";
+                snap.forEach(c => {
+                    const e = c.val();
+                    eventsTable.innerHTML += `
+<tr>
+ <td><img src="${e.image}"></td>
+ <td>${e.title}</td>
+ <td class="desc">${e.description}</td>
+ <td class="tags">${(e.tags || []).map(t => `<span>${t}</span>`).join("")}</td>
+ <td class="actions">
+  <i class="fa-solid fa-pen" onclick="openEdit('${c.key}')"></i>
+  <i class="fa-solid fa-trash" onclick="deleteEvent('${c.key}')"></i>
+ </td>
+</tr>`;
+                });
+            });
+        }
+
+        /* MODAL */
+        window.openCreate = () => {
+            editId = null;
+            modalTitle.textContent = "Nouvel évènement";
+            titleInput.value = "";
+            descInput.value = "";
+            tagsInput.value = "";
+            imgInput.value = "";
+            modal.classList.add("show");
+        };
+
+        window.openEdit = id => {
+            editId = id;
+            onValue(ref(db, "events/" + id), snap => {
+                const e = snap.val();
+                titleInput.value = e.title;
+                descInput.value = e.description;
+                tagsInput.value = (e.tags || []).join(", ");
+                modalTitle.textContent = "Modifier évènement";
+                modal.classList.add("show");
+            }, { onlyOnce: true });
+        };
+
+        window.closeModal = () => modal.classList.remove("show");
+
+        /* DELETE */
+        window.deleteEvent = id => {
+            Swal.fire({
+                title: "Supprimer ?",
+                text: "Action irréversible",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#FFD700"
+            }).then(r => {
+                if (r.isConfirmed) {
+                    remove(ref(db, "events/" + id));
+                    Swal.fire("Supprimé", "Évènement supprimé", "success");
+                }
+            });
+        };
+
+        /* SAVE */
+        window.saveEvent = async () => {
+            const title = titleInput.value.trim();
+            const desc = descInput.value.trim();
+            const tags = tagsInput.value.split(",").map(t => t.trim()).filter(Boolean);
+            const file = imgInput.files[0];
+
+            if (!title || !desc) {
+                Swal.fire("Erreur", "Titre et description requis", "error");
+                return;
+            }
+
+            let imageUrl = null;
+            if (file) {
+                Swal.fire({ title: "Upload image...", didOpen: () => Swal.showLoading(), allowOutsideClick: false });
+                const form = new FormData();
+                form.append("file", file);
+                form.append("upload_preset", "unsigned-services");
+                const res = await fetch("https://api.cloudinary.com/v1_1/dapmaq9fv/image/upload", { method: "POST", body: form });
+                const data = await res.json();
+                if (!data.secure_url) {
+                    Swal.fire("Erreur", "Upload image échoué", "error");
+                    return;
+                }
+                imageUrl = data.secure_url;
+            }
+
+            const payload = { title, description: desc, tags };
+
+            if (imageUrl) payload.image = imageUrl;
+
+            if (editId) {
+                await update(ref(db, "events/" + editId), payload);
+                Swal.fire("Succès", "Évènement mis à jour", "success");
+            } else {
+                if (!imageUrl) {
+                    Swal.fire("Erreur", "Image obligatoire", "error");
+                    return;
+                }
+                await push(ref(db, "events"), { ...payload, image: imageUrl, createdAt: Date.now() });
+                Swal.fire("Succès", "Évènement ajouté", "success");
+            }
+
+            closeModal();
+        };
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact — Cocktail Bar Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="76x76" href="img/maitred.PNG">
+    <link rel="icon" type="image/png" href="img/maitred.PNG">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --primary: #FFD700;
+            --text: #ffffff;
+            --muted: #888;
+            --glass: rgba(255, 255, 255, .06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER ================= */
+        .contact-header {
+            padding: 5rem 1.5rem 3rem;
+            text-align: center;
+        }
+
+        .contact-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .contact-header p {
+            max-width: 720px;
+            margin: 1rem auto 0;
+            color: var(--muted);
+        }
+
+        /* ================= CONTACT WRAPPER ================= */
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: auto;
+            padding: 2rem 1.5rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media(max-width:900px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ================= INFO ================= */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--glass);
+            backdrop-filter: blur(6px);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 215, 0, .2);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .info-text span {
+            font-size: .7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .info-text a {
+            display: block;
+            margin-top: .2rem;
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .info-text a:hover {
+            color: var(--primary);
+        }
+
+        /* ================= FORM ================= */
+        .contact-form {
+            background: var(--glass);
+            backdrop-filter: blur(6px);
+            padding: 2rem;
+        }
+
+        .contact-form h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: .9rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: var(--text);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .contact-form button {
+            margin-top: .5rem;
+            width: 100%;
+            padding: .9rem;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .contact-form button:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* ================= SOCIAL ================= */
+        .contact-social {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-social a {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, .08);
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: .3s;
+        }
+
+        .contact-social a:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* ================= BACK BUTTON ================= */
+        .back-btn {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 2000;
+        }
+
+        .back-btn a {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .back-btn a:hover {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.12);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <section class="contact-header">
+        <h1>Contact</h1>
+        <p>
+            Parlons de votre évènement et créons
+            une expérience cocktail inoubliable.
+        </p>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="contact-wrapper">
+
+        <!-- INFO -->
+        <div class="contact-info">
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-phone"></i></div>
+                <div class="info-text">
+                    <span>Téléphone</span>
+                    <a href="tel:+24166520447">+241 66 52 04 47</a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-text">
+                    <span>Email</span>
+                    <a href="mailto:demavodavidbarman@gmail.com">
+                        demavodavidbarman@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                <div class="info-text">
+                    <span>Zone</span>
+                    <a href="#">Libreville & environs</a>
+                </div>
+            </div>
+
+            <div class="contact-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <form class="contact-form">
+            <h3>Demande de devis</h3>
+
+            <div class="form-group">
+                <input type="text" placeholder="Nom & prénom" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" placeholder="Email" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" placeholder="Type d'évènement">
+            </div>
+
+            <div class="form-group">
+                <textarea placeholder="Décrivez votre évènement"></textarea>
+            </div>
+
+            <button type="submit">Envoyer la demande</button>
+        </form>
+
+    </section>
+
+    <!-- BACK -->
+    <div class="back-btn">
+        <a href="index.html"><i class="fas fa-chevron-left"></i></a>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocktail Bar Maître D</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --primary: #FFD700;
+            --text: #ffffff;
+            --muted: #aaa;
+            --hover: rgba(255, 215, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 1rem;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.08), transparent 70%);
+            animation: rotate 35s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        header img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 1rem;
+            z-index: 1;
+            transition: transform 0.7s ease;
+        }
+
+        header img:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+            z-index: 1;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.8s;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CONTACT STRIPS — ALIGNEMENT PARFAIT TOUS ÉCRANS */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 4rem;
+            gap: 1.5rem;
+        }
+
+        /* Grid = 2 colonnes fixes */
+        .contact-strip {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            /* icône | texte */
+            align-items: center;
+            gap: 1rem;
+
+            background: rgba(255, 215, 0, 0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            width: 100%;
+            max-width: 520px;
+            backdrop-filter: blur(6px);
+
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-strip:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 215, 0, 0.15);
+        }
+
+        /* Icône toujours centrée */
+        .contact-strip .icon {
+            width: 56px;
+            height: 56px;
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+            font-size: 1.4rem;
+            color: var(--primary);
+            background: rgba(255, 215, 0, 0.25);
+
+            transition: all 0.3s ease;
+        }
+
+        .contact-strip:hover .icon {
+            transform: scale(1.15);
+            background: rgba(255, 215, 0, 0.4);
+        }
+
+        /* Texte */
+        .contact-strip .info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Label */
+        .contact-strip .info .label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Liens */
+        .contact-strip .info a {
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            line-height: 1.4;
+            word-break: break-word;
+            /* email long OK sur mobile */
+            transition: color 0.3s;
+        }
+
+        .contact-strip .info a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive — on garde la grille, on ajuste seulement les tailles */
+        @media (max-width: 768px) {
+            .contact-strip {
+                grid-template-columns: 50px 1fr;
+                padding: 0.9rem 1.2rem;
+                border-radius: 40px;
+            }
+
+            .contact-strip .icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .contact-strip .info a {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .contact-strip {
+                grid-template-columns: 46px 1fr;
+                padding: 0.8rem 1rem;
+                gap: 0.8rem;
+            }
+
+            .contact-strip .icon {
+                width: 46px;
+                height: 46px;
+                font-size: 1.1rem;
+            }
+
+            .contact-strip .info a {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* CTA SECTION */
+        .cta {
+            font-size: 1.05rem;
+            color: var(--muted);
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-top: 1rem;
+            padding: 0 1rem;
+        }
+
+        .cta a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .cta a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* SOCIAL FIXED BOTTOM */
+        .social-fixed {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 999;
+        }
+
+        .social-fixed a {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-fixed a:hover {
+            transform: scale(1.2);
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header img {
+                width: 130px;
+                height: 130px;
+            }
+
+            .contact-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem 1rem;
+            }
+
+            .contact-strip .info a {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .contact-strip {
+                gap: 0.8rem;
+                padding: 0.8rem 1rem;
+            }
+
+            .contact-strip .icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .cta {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="img/maitred.PNG" alt="Logo Cocktail Bar Maître D">
+        <h1>Cocktail Bar Maître D</h1>
+        <p>Offrez à vos invités une expérience cocktail inoubliable avec un artiste barman passionné.</p>
+    </header>
+
+    <main>
+        <!-- Téléphone <a href="tel:+24174555683">074 55 56 83</a>-->
+        <div class="contact-strip" onclick="window.location.href='tel:+24166520447'">
+            <div class="icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="info" style="display: flex !important;">
+                <span class="label">Téléphone</span>
+                <a href="tel:+24166520447">066 52 04 47 ou 074 55 56 83</a>
+
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-strip" onclick="window.location.href='mailto:demavodavidbarman@gmail.com'">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div class="info">
+                <span class="label">Email</span>
+                <a href="mailto:demavodavidbarman@gmail.com">demavodavidbarman@gmail.com</a>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta">
+            Pour tout événement (Anniversaire, mariage, soirée privée, team building…), contactez-nous pour créer des
+            cocktails inoubliables ! <a href="tel:+24166520447">Appelez maintenant</a>
+        </div>
+        <div style="opacity: 0 !important;">eozirofipeoz</div>
+    </main>
+
+    <!-- Social Fixed -->
+    <!-- Social Fixed -->
+    <div class="social-fixed">
+        <a href="https://facebook.com/MaîtreD" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/Cocktail_for_my" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@Cocktails-for-my241" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+</body>
+
+</html>

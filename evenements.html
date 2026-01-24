@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Évènements — Cocktail Bar Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="76x76" href="img/maitred.PNG">
+    <link rel="icon" type="image/png" href="img/maitred.PNG">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --primary: #FFD700;
+            --text: #fff;
+            --muted: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden
+        }
+
+        /* HEADER */
+        .events-header {
+            text-align: center;
+            padding: 5rem 1.5rem 3rem
+        }
+
+        .events-header h1 {
+            color: var(--primary);
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 800
+        }
+
+        .events-header p {
+            max-width: 720px;
+            margin: 1rem auto;
+            color: var(--muted)
+        }
+
+        /* LIST */
+        .events-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem
+        }
+
+        .event-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: .8s ease
+        }
+
+        .event-card.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .event-card:nth-child(even) {
+            direction: rtl
+        }
+
+        .event-card:nth-child(even) .event-content {
+            direction: ltr
+        }
+
+        /* IMAGE */
+        .event-image {
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            background: #000
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1s
+        }
+
+        .event-card:hover img {
+            transform: scale(1.1)
+        }
+
+        /* CONTENT */
+        .event-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: .8rem
+        }
+
+        .event-content p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.2rem
+        }
+
+        .event-tags {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap
+        }
+
+        .event-tags span {
+            font-size: .7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: .4rem .7rem;
+            background: rgba(255, 215, 0, .12);
+            color: var(--primary)
+        }
+
+        /* CTA */
+        .events-cta {
+            text-align: center;
+            padding: 3rem 1.5rem 5rem
+        }
+
+        .events-cta p {
+            color: var(--muted);
+            margin-bottom: 1.5rem
+        }
+
+        .events-cta a {
+            padding: .9rem 1.8rem;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: .3s
+        }
+
+        .events-cta a:hover {
+            background: var(--primary);
+            color: #000
+        }
+
+        /* BACK */
+        .back-btn {
+            position: fixed;
+            bottom: 18px;
+            left: 18px
+        }
+
+        .back-btn a {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: .3s
+        }
+
+        .back-btn a:hover {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.12)
+        }
+
+        @media(max-width:900px) {
+            .event-card {
+                grid-template-columns: 1fr
+            }
+
+            .event-card:nth-child(even) {
+                direction: ltr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="events-header">
+        <h1>Évènements</h1>
+        <p>Des prestations adaptées à chaque moment important, avec élégance et précision.</p>
+    </section>
+
+    <section class="events-wrapper" id="eventsWrapper"></section>
+
+    <section class="events-cta">
+        <p>Vous préparez un évènement ? Parlons-en.</p>
+        <a href="tel:+24166520447">Contactez-nous</a>
+    </section>
+
+    <div class="back-btn">
+        <a href="index.html"><i class="fas fa-chevron-left"></i></a>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+        initializeApp({
+            apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+            authDomain: "barmaitred-fb7a6.firebaseapp.com",
+            databaseURL: "https://barmaitred-fb7a6-default-rtdb.firebaseio.com",
+            projectId: "barmaitred-fb7a6"
+        });
+
+        const db = getDatabase();
+        const wrapper = document.getElementById("eventsWrapper");
+
+        /* LOAD EVENTS */
+        onValue(ref(db, "events"), snap => {
+            wrapper.innerHTML = "";
+            snap.forEach(c => {
+                const e = c.val();
+                wrapper.innerHTML += `
+<div class="event-card">
+ <div class="event-image">
+  <img src="${e.image}">
+ </div>
+ <div class="event-content">
+  <h3>${e.title}</h3>
+  <p>${e.description}</p>
+  <div class="event-tags">
+   ${(e.tags || []).map(t => `<span>${t}</span>`).join("")}
+  </div>
+ </div>
+</div>`;
+            });
+            observe();
+        });
+
+        /* SCROLL REVEAL */
+        function observe() {
+            const cards = document.querySelectorAll(".event-card");
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => e.isIntersecting && e.target.classList.add("visible"));
+            }, { threshold: .2 });
+            cards.forEach(c => io.observe(c));
+        }
+    </script>
+
+</body>
+
+</html>

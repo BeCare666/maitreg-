@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="../../img/maitred.PNG">
+  <link rel="icon" type="image/png" href="../../img/maitred.PNG">
+  <title>
+    Dashboard
+  </title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+
+  <!-- Nucleo Icons (Soft UI) -->
+  <link href="../assets/css/nucleo-icons.css" rel="stylesheet" />
+  <link href="../assets/css/nucleo-svg.css" rel="stylesheet" />
+
+  <!-- Font Awesome (UNE SEULE FOIS) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Soft UI Dashboard -->
+  <link id="pagestyle" href="../assets/css/soft-ui-dashboard.css?v=1.0.3" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="g-sidenav-show  bg-gray-100">
+  <!-- SIDENAV -->
+  <aside
+    class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 bg-white"
+    id="sidenav-main">
+
+    <!-- HEADER -->
+    <div class="sidenav-header">
+      <i class="ni ni-fat-remove p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-xl-none"
+        aria-hidden="true" id="iconSidenav">
+      </i>
+
+      <a class="navbar-brand m-0" href="#" onclick="openTab('dashboard')">
+        <i class="ni ni-shop text-primary me-2"></i>
+        <span class="ms-1 font-weight-bold">Bar Maître D</span>
+      </a>
+    </div>
+
+    <hr class="horizontal dark mt-0">
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse w-auto max-height-vh-100 h-100" id="sidenav-collapse-main">
+
+      <ul class="navbar-nav">
+
+        <!-- DASHBOARD -->
+        <li class="nav-item">
+          <a class="nav-link active" href="#" onclick="openTab('dashboard')">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-chart-bar-32 text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Dashboard</span>
+          </a>
+        </li>
+
+        <!-- SERVICES -->
+        <li class="nav-item">
+          <a class="nav-link" href="services.html" onclick="openTab('services')">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-briefcase-24 text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Services</span>
+          </a>
+        </li>
+
+        <!-- EVENTS -->
+        <li class="nav-item">
+          <a class="nav-link" href="evenements.html" onclick="openTab('events')">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-calendar-grid-58 text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Évènements</span>
+          </a>
+        </li>
+
+        <!-- GALLERY -->
+        <li class="nav-item">
+          <a class="nav-link" href="galerie.html" onclick="openTab('gallery')">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-image text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Galerie</span>
+          </a>
+        </li>
+
+        <!-- ABOUT -->
+        <li class="nav-item" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editHomeTextModal"
+          id="loadHomeTextId">
+          <a class="nav-link" style="cursor: pointer;">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-single-copy-04 text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Accueil</span>
+          </a>
+        </li>
+
+        <!-- CONTACT -->
+        <li class="nav-item" style="display: none;">
+          <a class="nav-link" href="#" onclick="openTab('contact')">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-email-83 text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Contact</span>
+          </a>
+        </li>
+
+        <!-- ADMIN -->
+        <li class="nav-item mt-3">
+          <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">
+            Administration
+          </h6>
+        </li>
+
+        <!-- SETTINGS -->
+        <li class="nav-item">
+          <a class="nav-link" href="parametre.html">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-settings-gear-65 text-dark"></i>
+            </div>
+            <span class="nav-link-text ms-1">Paramètres</span>
+          </a>
+        </li>
+
+        <!-- LOGOUT -->
+        <li class="nav-item">
+          <a class="nav-link text-danger" style="cursor: pointer;" id="logoutId">
+            <div
+              class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="ni ni-button-power text-danger"></i>
+            </div>
+            <span class="nav-link-text ms-1">Déconnexion</span>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main-content position-relative max-height-vh-100 h-100 mt-1 border-radius-lg ">
+    <!-- Navbar -->
+    <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="navbarBlur"
+      navbar-scroll="true">
+
+      <div class="container-fluid py-1 px-3">
+
+        <!-- LEFT : PAGE TITLE -->
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
+            <li class="breadcrumb-item text-sm">
+              <a class="opacity-5 text-dark" href="#">Admin</a>
+            </li>
+            <li class="breadcrumb-item text-sm text-dark active" aria-current="page">
+              Dashboard
+            </li>
+          </ol>
+          <!-- <h6 class="font-weight-bolder mb-0">Dashboard</h6>-->
+        </nav>
+
+        <!-- RIGHT -->
+        <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+
+          <ul class="navbar-nav ms-md-auto justify-content-end align-items-center">
+
+            <!-- USER -->
+            <li class="nav-item d-flex align-items-center">
+              <a href="#" class="nav-link text-body font-weight-bold px-0">
+                <i class="ni ni-single-02 me-sm-1"></i>
+                <span class="d-sm-inline d-none">Admin</span>
+              </a>
+            </li>
+
+            <!-- MOBILE SIDENAV TOGGLER -->
+            <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+              <a href="javascript:;" class="nav-link text-body p-0" id="iconNavbarSidenav">
+                <div class="sidenav-toggler-inner">
+                  <i class="sidenav-toggler-line"></i>
+                  <i class="sidenav-toggler-line"></i>
+                  <i class="sidenav-toggler-line"></i>
+                </div>
+              </a>
+            </li>
+
+            <!-- SETTINGS -->
+            <li class="nav-item px-3 d-flex align-items-center">
+              <a href="parametre.html" class="nav-link text-body p-0" onclick="openTab('settings')">
+                <i class="ni ni-settings-gear-65 cursor-pointer"></i>
+              </a>
+            </li>
+
+            <!-- NOTIFICATIONS -->
+            <li class="nav-item dropdown pe-2 d-flex align-items-center" style="display: none !important;">
+              <a href="#" class="nav-link text-body p-0" id="dropdownMenuButton" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="ni ni-bell-55 cursor-pointer"></i>
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end px-2 py-3 me-sm-n4" aria-labelledby="dropdownMenuButton">
+
+                <!-- NOTIF 1 -->
+                <li class="mb-2">
+                  <a class="dropdown-item border-radius-md" href="#">
+                    <div class="d-flex py-1">
+                      <div
+                        class="avatar avatar-sm bg-gradient-primary me-3 my-auto d-flex align-items-center justify-content-center">
+                        <i class="ni ni-email-83 text-white"></i>
+                      </div>
+                      <div class="d-flex flex-column justify-content-center">
+                        <h6 class="text-sm font-weight-normal mb-1">
+                          Nouveau message client
+                        </h6>
+                        <p class="text-xs text-secondary mb-0">
+                          il y a 10 min
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <!-- NOTIF 2 -->
+                <li class="mb-2">
+                  <a class="dropdown-item border-radius-md" href="#">
+                    <div class="d-flex py-1">
+                      <div
+                        class="avatar avatar-sm bg-gradient-success me-3 my-auto d-flex align-items-center justify-content-center">
+                        <i class="ni ni-calendar-grid-58 text-white"></i>
+                      </div>
+                      <div class="d-flex flex-column justify-content-center">
+                        <h6 class="text-sm font-weight-normal mb-1">
+                          Nouvel évènement ajouté
+                        </h6>
+                        <p class="text-xs text-secondary mb-0">
+                          aujourd’hui
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+                <!-- NOTIF 3 -->
+                <li>
+                  <a class="dropdown-item border-radius-md" href="#">
+                    <div class="d-flex py-1">
+                      <div
+                        class="avatar avatar-sm bg-gradient-warning me-3 my-auto d-flex align-items-center justify-content-center">
+                        <i class="ni ni-image text-white"></i>
+                      </div>
+                      <div class="d-flex flex-column justify-content-center">
+                        <h6 class="text-sm font-weight-normal mb-1">
+                          Image uploadée
+                        </h6>
+                        <p class="text-xs text-secondary mb-0">
+                          hier
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+
+              </ul>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- End Navbar -->
+    <div class="container-fluid py-4">
+
+      <!-- STAT CARDS -->
+      <div class="row">
+
+        <!-- VISITES TOTALES -->
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <div class="card-body p-3">
+              <div class="row">
+                <div class="col-8">
+                  <div class="numbers">
+                    <p class="text-sm mb-0 text-capitalize font-weight-bold">
+                      Visites totales
+                    </p>
+                    <h5 class="font-weight-bolder mb-0">
+                      <span id="total-visits">0</span>
+                      <span id="visits-growth" class="text-success text-sm font-weight-bolder"></span>
+                    </h5>
+                  </div>
+                </div>
+                <div class="col-4 text-end">
+                  <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
+                    <i class="ni ni-world text-lg opacity-10"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FACEBOOK -->
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <div class="card-body p-3">
+              <div class="row">
+                <div class="col-8">
+                  <div class="numbers">
+                    <p class="text-sm mb-0 font-weight-bold">Facebook</p>
+                    <h5 class="font-weight-bolder mb-0">
+                      <span id="facebook-total">0</span>
+                      <span id="facebook-growth" class="text-success text-sm font-weight-bolder"></span>
+                    </h5>
+                  </div>
+                </div>
+                <div class="col-4 text-end">
+                  <div class="icon icon-shape bg-gradient-info shadow text-center border-radius-md">
+                    <i class="fab fa-facebook-f text-lg opacity-10"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSTAGRAM -->
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <div class="card-body p-3">
+              <div class="row">
+                <div class="col-8">
+                  <div class="numbers">
+                    <p class="text-sm mb-0 font-weight-bold">Instagram</p>
+                    <h5 class="font-weight-bolder mb-0">
+                      <span id="instagram-total">0</span>
+                      <span id="instagram-growth" class="text-success text-sm font-weight-bolder"></span>
+                    </h5>
+                  </div>
+                </div>
+                <div class="col-4 text-end">
+                  <div class="icon icon-shape bg-gradient-danger shadow text-center border-radius-md">
+                    <i class="fab fa-instagram text-lg opacity-10"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIKTOK -->
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <div class="card-body p-3">
+              <div class="row">
+                <div class="col-8">
+                  <div class="numbers">
+                    <p class="text-sm mb-0 font-weight-bold">TikTok</p>
+                    <h5 class="font-weight-bolder mb-0">
+                      <span id="tiktok-total">0</span>
+                      <span id="tiktok-growth" class="text-success text-sm font-weight-bolder"></span>
+                    </h5>
+                  </div>
+                </div>
+                <div class="col-4 text-end">
+                  <div class="icon icon-shape bg-gradient-dark shadow text-center border-radius-md">
+                    <i class="fab fa-tiktok text-lg opacity-10"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- GRAPHE + STATS -->
+    <div class="row mt-4">
+      <div class="col-lg-5 mb-lg-0 mb-4" style="display: none;">
+        <div class="card z-index-2">
+          <div class="card-body p-3">
+            <div class="bg-gradient-dark border-radius-lg py-3 pe-1 mb-3">
+              <div class="chart">
+                <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
+              </div>
+            </div>
+
+            <h6 class="ms-2 mt-4 mb-0"> Activité du Bar </h6>
+            <p class="text-sm ms-2">
+              (<span class="font-weight-bolder">+23%</span>) par rapport à la semaine passée
+            </p>
+
+            <div class="container border-radius-lg">
+              <div class="row">
+
+                <div class="col-3 py-3 ps-0">
+                  <p class="text-xs font-weight-bold mb-1">Clients</p>
+                  <h4 class="font-weight-bolder">1 240</h4>
+                  <div class="progress w-75">
+                    <div class="progress-bar bg-dark w-70"></div>
+                  </div>
+                </div>
+
+                <div class="col-3 py-3 ps-0">
+                  <p class="text-xs font-weight-bold mb-1">Boissons</p>
+                  <h4 class="font-weight-bolder">980</h4>
+                  <div class="progress w-75">
+                    <div class="progress-bar bg-dark w-85"></div>
+                  </div>
+                </div>
+
+                <div class="col-3 py-3 ps-0">
+                  <p class="text-xs font-weight-bold mb-1">Recettes</p>
+                  <h4 class="font-weight-bolder">435k</h4>
+                  <div class="progress w-75">
+                    <div class="progress-bar bg-dark w-45"></div>
+                  </div>
+                </div>
+
+                <div class="col-3 py-3 ps-0">
+                  <p class="text-xs font-weight-bold mb-1">Produits</p>
+                  <h4 class="font-weight-bolder">43</h4>
+                  <div class="progress w-75">
+                    <div class="progress-bar bg-dark w-50"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAPHE LIGNE -->
+      <div class="col-12">
+        <div class="card z-index-2">
+          <div class="card-header pb-0">
+            <h6>Évolution des visites</h6>
+            <p class="text-sm">
+              <i class="fa fa-arrow-up text-success"></i>
+              <span class="font-weight-bold">4%</span> ce mois-ci
+            </p>
+          </div>
+          <div class="card-body p-3">
+            <div class="chart">
+              <canvas id="chart-line" class="chart-canvas" height="300"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer pt-3">
+      <div class="container-fluid">
+        <div class="row align-items-center justify-content-lg-between">
+          <div class="col-lg-6 mb-lg-0 mb-4">
+            <div class="copyright text-center text-sm text-muted text-lg-start">
+              ©
+              <script>document.write(new Date().getFullYear())</script>
+              Bar Maître D — Tableau de gestion
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    </div>
+
+  </main>
+  <div class="fixed-plugin">
+    <a class="fixed-plugin-button text-dark position-fixed px-3 py-2" href="parametre.html">
+      <i class="fa fa-cog py-2"> </i>
+    </a>
+    <div class="card"><!---shadow-lg-->
+      <div class="card-header pb-0 pt-3 ">
+        <div class="float-start">
+          <h5 class="mt-3 mb-0">Soft UI Configurator</h5>
+          <p>See our dashboard options.</p>
+        </div>
+        <div class="float-end mt-4">
+          <button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+            <i class="fa fa-close"></i>
+          </button>
+        </div>
+        <!-- End Toggle Button -->
+      </div>
+      <hr class="horizontal dark my-1">
+      <div class="card-body pt-sm-3 pt-0">
+        <!-- Sidebar Backgrounds -->
+        <div>
+          <h6 class="mb-0">Sidebar Colors</h6>
+        </div>
+        <a href="javascript:void(0)" class="switch-trigger background-color">
+          <div class="badge-colors my-2 text-start">
+            <span class="badge filter bg-gradient-primary active" data-color="primary"
+              onclick="sidebarColor(this)"></span>
+            <span class="badge filter bg-gradient-dark" data-color="dark" onclick="sidebarColor(this)"></span>
+            <span class="badge filter bg-gradient-info" data-color="info" onclick="sidebarColor(this)"></span>
+            <span class="badge filter bg-gradient-success" data-color="success" onclick="sidebarColor(this)"></span>
+            <span class="badge filter bg-gradient-warning" data-color="warning" onclick="sidebarColor(this)"></span>
+            <span class="badge filter bg-gradient-danger" data-color="danger" onclick="sidebarColor(this)"></span>
+          </div>
+        </a>
+        <!-- Sidenav Type -->
+        <div class="mt-3">
+          <h6 class="mb-0">Sidenav Type</h6>
+          <p class="text-sm">Choose between 2 different sidenav types.</p>
+        </div>
+        <div class="d-flex">
+          <button class="btn bg-gradient-primary w-100 px-3 mb-2 active" data-class="bg-transparent"
+            onclick="sidebarType(this)">Transparent</button>
+          <button class="btn bg-gradient-primary w-100 px-3 mb-2 ms-2" data-class="bg-white"
+            onclick="sidebarType(this)">White</button>
+        </div>
+        <p class="text-sm d-xl-none d-block mt-2">You can change the sidenav type just on desktop view.</p>
+        <!-- Navbar Fixed -->
+        <div class="mt-3">
+          <h6 class="mb-0">Navbar Fixed</h6>
+        </div>
+        <div class="form-check form-switch ps-0">
+          <input class="form-check-input mt-1 ms-auto" type="checkbox" id="navbarFixed" onclick="navbarFixed(this)">
+        </div>
+        <hr class="horizontal dark my-sm-4">
+
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="editHomeTextModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-semibold">Texte principal – Accueil</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body pt-0">
+          <label class="form-label text-muted small mb-2">
+            Texte affiché sur la page d’accueil
+          </label>
+
+          <textarea id="home-main-text" class="form-control" rows="4" maxlength="65" placeholder="65 caractères maximum"
+            style="resize:none"></textarea>
+        </div>
+
+        <div class="modal-footer border-0 pt-0">
+          <button class="btn btn-light" data-bs-dismiss="modal">
+            Annuler
+          </button>
+          <button class="btn btn-primary" id="saveHomeText">
+            Enregistrer
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="preloader">
+    <div class="spinner"></div>
+  </div>
+  <style>
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      /* ou blanc / dark selon ton thème */
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #cb0c9f;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <!--   Core JS Files   -->
+  <script src="../assets/js/core/popper.min.js"></script>
+  <script src="../assets/js/core/bootstrap.min.js"></script>
+  <script src="../assets/js/plugins/perfect-scrollbar.min.js"></script>
+  <script src="../assets/js/plugins/smooth-scrollbar.min.js"></script>
+  <script src="../assets/js/plugins/chartjs.min.js"></script>
+  <script type="module">
+    /* ================= IMPORTS ================= */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+    /* ================= FIREBASE CONFIG ================= */
+    const firebaseConfig = {
+      apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+      authDomain: "barmaitred-fb7a6.firebaseapp.com",
+      databaseURL: "https://barmaitred-fb7a6-default-rtdb.firebaseio.com",
+      projectId: "barmaitred-fb7a6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    /* ================= CONSTANTES ================= */
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const YEAR = new Date().getFullYear();
+
+    /* ================= UTILS ================= */
+    async function getMonthlyCounts(basePath) {
+      const results = Array(12).fill(0);
+      const snap = await get(ref(db, basePath));
+
+      if (!snap.exists()) return results;
+
+      snap.forEach(monthSnap => {
+        const monthKey = monthSnap.key; // ex: 2026-01
+        const monthIndex = Number(monthKey.split("-")[1]) - 1;
+
+        if (monthIndex >= 0 && monthIndex < 12) {
+          monthSnap.forEach(daySnap => {
+            results[monthIndex] += Number(daySnap.val().count || 0);
+          });
+        }
+      });
+
+      return results;
+    }
+
+    /* ================= TOTAL VISITS CARD ================= */
+    async function loadTotalVisits() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const prevMonth = month - 1;
+
+      const currentKey = `${year}-${String(month).padStart(2, "0")}`;
+      const prevKey = `${year}-${String(prevMonth).padStart(2, "0")}`;
+
+      let currentTotal = 0;
+      let prevTotal = 0;
+
+      const curSnap = await get(ref(db, `page_views/home/${currentKey}`));
+
+      if (curSnap.exists()) {
+        curSnap.forEach(d => {
+          const count = Number(d.val().count || 0);
+          console.log("ADDING", d.key, count);
+          currentTotal += count;
+        });
+      }
+
+      if (prevMonth > 0) {
+        const prevSnap = await get(ref(db, `page_views/home/${prevKey}`));
+        if (prevSnap.exists()) {
+          prevSnap.forEach(d => {
+            prevTotal += Number(d.val().count || 0);
+          });
+        }
+      }
+
+      const percent = prevTotal > 0
+        ? Math.round(((currentTotal - prevTotal) / prevTotal) * 100)
+        : 0;
+
+      document.getElementById("total-visits").textContent = currentTotal;
+
+      const g = document.getElementById("visits-growth");
+      g.textContent = percent >= 0 ? `+${percent}%` : `${percent}%`;
+      g.className = percent >= 0
+        ? "text-success text-sm font-weight-bolder"
+        : "text-danger text-sm font-weight-bolder";
+    }
+    /* ================= SOCIAL CARDS ================= */
+    async function loadSocialStats(platform) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const prevMonth = month - 1;
+
+      const key = `${year}-${String(month).padStart(2, "0")}`;
+      const prevKey = `${year}-${String(prevMonth).padStart(2, "0")}`;
+
+      let cur = 0;
+      let prev = 0;
+
+      const snap = await get(ref(db, `social_stats/${platform}/${key}`));
+      if (snap.exists()) {
+        snap.forEach(d => cur += Number(d.val().count || 0));
+      }
+
+      if (prevMonth > 0) {
+        const pSnap = await get(ref(db, `social_stats/${platform}/${prevKey}`));
+        if (pSnap.exists()) {
+          pSnap.forEach(d => prev += Number(d.val().count || 0));
+        }
+      }
+
+      const percent = prev > 0
+        ? Math.round(((cur - prev) / prev) * 100)
+        : 0;
+
+      document.getElementById(`${platform}-total`).textContent = cur;
+
+      const g = document.getElementById(`${platform}-growth`);
+      g.textContent = percent >= 0 ? `+${percent}%` : `${percent}%`;
+      g.className = percent >= 0
+        ? "text-success text-sm font-weight-bolder"
+        : "text-danger text-sm font-weight-bolder";
+    }
+
+    /* ================= CHART ================= */
+    async function initChart() {
+      const [
+        siteVisits,
+        facebook,
+        instagram,
+        tiktok
+      ] = await Promise.all([
+        getMonthlyCounts("page_views/home"),
+        getMonthlyCounts("social_stats/facebook"),
+        getMonthlyCounts("social_stats/instagram"),
+        getMonthlyCounts("social_stats/tiktok")
+      ]);
+
+      const ctx = document.getElementById("chart-line").getContext("2d");
+
+      const gradient = (color) => {
+        const g = ctx.createLinearGradient(0, 230, 0, 50);
+        g.addColorStop(1, color.replace("1)", "0.2)"));
+        g.addColorStop(0.2, color.replace("1)", "0)"));
+        g.addColorStop(0, color.replace("1)", "0)"));
+        return g;
+      };
+
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: MONTHS,
+          datasets: [
+            { label: "Site", data: siteVisits, borderColor: "#cb0c9f", backgroundColor: gradient("rgba(203,12,159,1)"), fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0 },
+            { label: "Facebook", data: facebook, borderColor: "#3b5998", backgroundColor: gradient("rgba(59,89,152,1)"), fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0 },
+            { label: "Instagram", data: instagram, borderColor: "#E1306C", backgroundColor: gradient("rgba(225,48,108,1)"), fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0 },
+            { label: "TikTok", data: tiktok, borderColor: "#00f2ea", backgroundColor: gradient("rgba(0,242,234,1)"), fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      /* 🔥 PRELOADER OFF AU BON MOMENT */
+      requestAnimationFrame(() => {
+        const p = document.getElementById("preloader");
+        if (p) p.remove();
+      });
+    }
+    document.getElementById("logoutId").addEventListener("click", confirmLogout);
+    function confirmLogout() {
+      Swal.fire({
+        title: "Se déconnecter ?",
+        text: "Vous serez redirigé vers la page de connexion",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#ea0606",
+        cancelButtonColor: "#8392ab",
+        confirmButtonText: "Oui, me déconnecter"
+      }).then(result => {
+        if (result.isConfirmed) logout();
+      });
+    }
+
+    async function logout() {
+      try {
+        await signOut(auth);
+
+        Swal.fire({
+          icon: "success",
+          title: "Déconnexion réussie",
+          text: "À bientôt 👋",
+          confirmButtonColor: "#17c1e8",
+          timer: 1400,
+          showConfirmButton: false
+        });
+
+        setTimeout(() => {
+          window.location.href = "sign-in.html";
+        }, 1500);
+
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Erreur",
+          text: "Impossible de se déconnecter",
+          confirmButtonColor: "#ea0606"
+        });
+      }
+    }
+
+    document.getElementById("loadHomeTextId").addEventListener("click", loadHomeText);
+    async function loadHomeText() {
+      const textarea = document.getElementById("home-main-text");
+      textarea.value = "Chargement…";
+
+      const snap = await get(ref(db, "home_content/main_text"));
+
+      textarea.value = snap.exists()
+        ? snap.val()
+        : "";
+    }
+    document.getElementById("saveHomeText").addEventListener("click", saveHomeText);
+    async function saveHomeText() {
+      const text = document.getElementById("home-main-text").value.trim();
+
+      if (!text) {
+        Swal.fire({
+          icon: "warning",
+          text: "Le texte ne peut pas être vide",
+          confirmButtonColor: "#ea0606"
+        });
+        return;
+      }
+
+      await set(ref(db, "home_content/main_text"), text);
+
+      Swal.fire({
+        icon: "success",
+        title: "Mis à jour",
+        text: "Le texte d’accueil a été modifié",
+        timer: 1400,
+        showConfirmButton: false
+      });
+
+      const modal = bootstrap.Modal.getInstance(
+        document.getElementById("editHomeTextModal")
+      );
+      modal.hide();
+    }
+
+    /* ================= INIT ================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      onAuthStateChanged(auth, async user => {
+        if (!user) {
+          window.location.href = "sign-in.html";
+          return;
+        }
+
+        await Promise.all([
+          initChart(),
+          loadTotalVisits(),
+          loadSocialStats("facebook"),
+          loadSocialStats("instagram"),
+          loadSocialStats("tiktok")
+        ]);
+      });
+    });
+  </script>
+  <script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+  <!-- Github buttons -->
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+  <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
+  <script src="../assets/js/soft-ui-dashboard.min.js?v=1.0.3"></script>
+</body>
+
+</html>

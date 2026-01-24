@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- TYPO -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- SWEETALERT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CHART -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <style>
+        :root {
+            --bg: #0e1116;
+            --panel: #151a21;
+            --border: #1f2630;
+            --text: #e6e9ee;
+            --muted: #8b93a7;
+            --accent: #4da3ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* LOGIN */
+        #login {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            width: 360px;
+            background: var(--panel);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .login-box h2 {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background: #0c0f14;
+            border: 1px solid var(--border);
+            padding: .75rem;
+            color: var(--text);
+            margin-bottom: .8rem;
+        }
+
+        button {
+            width: 100%;
+            background: var(--accent);
+            border: none;
+            padding: .75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ADMIN */
+        #admin {
+            display: none;
+            height: 100vh
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background: #0b0e13;
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+        }
+
+        .sidebar h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            padding: .7rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .sidebar a.active {
+            color: var(--text);
+            background: var(--panel);
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        .section {
+            display: none
+        }
+
+        .section.active {
+            display: block
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .card strong {
+            font-size: 1.6rem;
+        }
+
+        /* LIST */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: .6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .item i {
+            cursor: pointer;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="login">
+        <div class="login-box">
+            <h2>Admin Access</h2>
+            <input id="email" placeholder="Email">
+            <input id="password" type="password" placeholder="Mot de passe">
+            <button onclick="login()">Connexion</button>
+        </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin">
+        <aside class="sidebar">
+            <h1>MAÎTRE D</h1>
+            <a class="active" onclick="openTab('dashboard',this)"><i class="fa fa-chart-line"></i>Dashboard</a>
+            <a onclick="openTab('services',this)"><i class="fa fa-briefcase"></i>Services</a>
+            <a onclick="openTab('events',this)"><i class="fa fa-calendar"></i>Évènements</a>
+            <a onclick="openTab('gallery',this)"><i class="fa fa-image"></i>Galerie</a>
+            <a onclick="openTab('about',this)"><i class="fa fa-circle-info"></i>À propos</a>
+            <a onclick="openTab('contact',this)"><i class="fa fa-envelope"></i>Contact</a>
+            <a onclick="logout()"><i class="fa fa-right-from-bracket"></i>Déconnexion</a>
+        </aside>
+
+        <main class="main">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="section active">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Services</h3><strong id="statServices">0</strong>
+                    </div>
+                    <div class="card">
+                        <h3>Évènements</h3><strong id="statEvents">0</strong>
+                    </div>
+                    <div class="card">
+                        <h3>Images</h3><strong id="statGallery">0</strong>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:1rem">
+                    <canvas id="chart"></canvas>
+                </div>
+            </section>
+
+            <!-- SERVICES -->
+            <section id="services" class="section">
+                <div class="card">
+                    <input id="serviceTitle" placeholder="Titre">
+                    <textarea id="serviceDesc" placeholder="Description"></textarea>
+                    <input type="file" id="serviceImg">
+                    <button onclick="addService()">Ajouter</button>
+                </div>
+                <div id="servicesList"></div>
+            </section>
+
+            <!-- EVENTS -->
+            <section id="events" class="section">
+                <div class="card">
+                    <input id="eventTitle" placeholder="Titre">
+                    <input type="date" id="eventDate">
+                    <textarea id="eventDesc"></textarea>
+                    <input type="file" id="eventImg">
+                    <button onclick="addEvent()">Ajouter</button>
+                </div>
+                <div id="eventsList"></div>
+            </section>
+
+            <!-- GALLERY -->
+            <section id="gallery" class="section">
+                <div class="card">
+                    <input type="file" id="galleryImg">
+                    <button onclick="addGallery()">Uploader</button>
+                </div>
+                <div id="galleryList"></div>
+            </section>
+
+            <!-- ABOUT -->
+            <section id="about" class="section">
+                <div class="card">
+                    <textarea id="aboutText" rows="6"></textarea>
+                    <button onclick="saveAbout()">Enregistrer</button>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact" class="section">
+                <div class="card">
+                    <input id="phone" placeholder="Téléphone">
+                    <input id="emailC" placeholder="Email">
+                    <textarea id="address"></textarea>
+                    <button onclick="saveContact()">Enregistrer</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        /* FIREBASE */
+        firebase.initializeApp({
+            apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+            authDomain: "barmaitred-fb7a6.firebaseapp.com",
+            databaseURL: "https://barmaitred-fb7a6-default-rtdb.firebaseio.com"
+        });
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        /* CLOUDINARY */
+        const CLOUD_NAME = "dapmaq9fv";
+        const UPLOAD_PRESET = "barmaitred";
+
+        /* AUTH */
+        auth.onAuthStateChanged(u => {
+            document.getElementById("login").style.display = u ? "none" : "flex";
+            document.getElementById("admin").style.display = u ? "flex" : "none";
+            if (u) loadAll();
+        });
+
+        function login() {
+            auth.signInWithEmailAndPassword(email.value, password.value)
+                .catch(e => Swal.fire("Erreur", e.message, "error"));
+        }
+        function logout() { auth.signOut(); }
+
+        /* HELPERS */
+        function upload(file) {
+            const fd = new FormData();
+            fd.append("file", file);
+            fd.append("upload_preset", UPLOAD_PRESET);
+            return fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                method: "POST", body: fd
+            }).then(r => r.json());
+        }
+
+        /* CRUD */
+        function addService() {
+            upload(serviceImg.files[0]).then(img => {
+                db.ref("services").push({
+                    title: serviceTitle.value,
+                    description: serviceDesc.value,
+                    image: img.secure_url
+                });
+                Swal.fire("Ajouté", "", "success");
+            });
+        }
+        function addEvent() {
+            upload(eventImg.files[0]).then(img => {
+                db.ref("events").push({
+                    title: eventTitle.value,
+                    date: eventDate.value,
+                    description: eventDesc.value,
+                    image: img.secure_url
+                });
+                Swal.fire("Ajouté", "", "success");
+            });
+        }
+        function addGallery() {
+            upload(galleryImg.files[0]).then(img => {
+                db.ref("gallery").push({ image: img.secure_url });
+                Swal.fire("Uploadé", "", "success");
+            });
+        }
+        function saveAbout() { db.ref("about").set({ text: aboutText.value }); }
+        function saveContact() {
+            db.ref("contact").set({
+                phone: phone.value, email: emailC.value, address: address.value
+            });
+        }
+
+        /* LOAD + STATS */
+        function loadAll() {
+            ["services", "events", "gallery"].forEach(k => {
+                db.ref(k).on("value", s => {
+                    document.getElementById("stat" + k.charAt(0).toUpperCase() + k.slice(1)).innerText = s.numChildren();
+                });
+            });
+        }
+
+        /* UI */
+        function openTab(id, el) {
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+            document.querySelectorAll(".sidebar a").forEach(a => a.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            el.classList.add("active");
+        }
+    </script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+    async function loadTotalVisits() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const prevMonth = month - 1;
+
+      const currentKey = `${year}-${String(month).padStart(2, "0")}`;
+      const prevKey = `${year}-${String(prevMonth).padStart(2, "0")}`;
+
+      let currentTotal = 0;
+      let prevTotal = 0;
+
+      const curSnap = await get(ref(db, `page_views/home/${currentKey}`));
+
+      if (curSnap.exists()) {
+        curSnap.forEach(d => {
+          const count = Number(d.val().count || 0);
+          console.log("ADDING", d.key, count);
+          currentTotal += count;
+        });
+      }
+
+      if (prevMonth > 0) {
+        const prevSnap = await get(ref(db, `page_views/home/${prevKey}`));
+        if (prevSnap.exists()) {
+          prevSnap.forEach(d => {
+            prevTotal += Number(d.val().count || 0);
+          });
+        }
+      }
+
+      const percent = prevTotal > 0
+        ? Math.round(((currentTotal - prevTotal) / prevTotal) * 100)
+        : 0;
+
+      document.getElementById("total-visits").textContent = currentTotal;
+
+      const g = document.getElementById("visits-growth");
+      g.textContent = percent >= 0 ? `+${percent}%` : `${percent}%`;
+      g.className = percent >= 0
+        ? "text-success text-sm font-weight-bolder"
+        : "text-danger text-sm font-weight-bolder";
+    }
+
+   

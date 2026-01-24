@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Paramètres — Bar Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../img/maitred.PNG">
+    <link rel="icon" type="image/png" href="../../img/maitred.PNG">
+    <!-- SWEETALERT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --card: #121212;
+            --border: #222;
+            --gold: #d4af37;
+            --text: #fff;
+            --muted: #aaa;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #111, #000);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 3rem 1.5rem;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            margin-top: .4rem;
+        }
+
+        .card {
+            background: linear-gradient(180deg, #141414, #0f0f0f);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 2.2rem;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, .65);
+        }
+
+        .profile {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            color: var(--gold);
+        }
+
+        .profile-info h2 {
+            font-size: 1.5rem;
+        }
+
+        .profile-info span {
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+        }
+
+        .info-item label {
+            font-size: .75rem;
+            color: var(--muted);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .info-item p {
+            margin-top: .4rem;
+            font-weight: 600;
+        }
+
+        .actions {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--gold), #f2d66c);
+            color: #000;
+            border: none;
+            padding: .9rem 1.8rem;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            box-shadow: 0 10px 35px rgba(212, 175, 55, .35);
+            transition: .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: linear-gradient(180deg, #161616, #0f0f0f);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid var(--border);
+            animation: fadeUp .35s ease forwards;
+        }
+
+        .modal-box h3 {
+            color: var(--gold);
+            margin-bottom: .6rem;
+        }
+
+        .modal-box p {
+            color: var(--muted);
+            margin-bottom: 1.4rem;
+        }
+
+        .modal-box input {
+            width: 100%;
+            background: #111;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: .9rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn-cancel {
+            background: #2a2a2a;
+            color: #aaa;
+            box-shadow: none;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <div class="page-header">
+            <h1>Paramètres</h1>
+            <p>Gérez votre profil et la sécurité de votre compte.</p>
+        </div>
+
+        <div class="card">
+            <div class="profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h2>Bar Maître D</h2>
+                    <span>Administrateur</span>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Email</label>
+                    <p>barmaitred@gmail.com</p>
+                </div>
+                <div class="info-item">
+                    <label>Téléphone</label>
+                    <p>+241 66 52 04 47</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="openModal()">
+                    <i class="fa-solid fa-lock"></i>
+                    Changer le mot de passe
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h3>Réinitialisation du mot de passe</h3>
+            <p>Un email vous sera envoyé pour créer un nouveau mot de passe.</p>
+
+            <input type="email" id="emailInput" placeholder="Adresse email">
+
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal()">Annuler</button>
+                <button class="btn" onclick="resetPassword()">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+            authDomain: "barmaitred-fb7a6.firebaseapp.com",
+            projectId: "barmaitred-fb7a6",
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const modal = document.getElementById("modal");
+        const emailInput = document.getElementById("emailInput");
+
+        window.openModal = () => {
+            emailInput.value = "barmaitred@gmail.com";
+            modal.classList.add("show");
+        };
+
+        window.closeModal = () => {
+            modal.classList.remove("show");
+        };
+
+        window.resetPassword = async () => {
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                Swal.fire("Erreur", "Veuillez entrer une adresse email valide.", "error");
+                return;
+            }
+
+            Swal.fire({
+                title: "Envoi en cours...",
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            try {
+                await sendPasswordResetEmail(auth, email);
+                Swal.fire(
+                    "Email envoyé",
+                    "Vérifiez votre boîte mail pour réinitialiser votre mot de passe.",
+                    "success"
+                );
+                closeModal();
+            } catch (e) {
+                Swal.fire("Erreur", e.message, "error");
+            }
+        };
+    </script>
+
+</body>
+
+</html>

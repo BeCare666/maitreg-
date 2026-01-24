@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Services | Bar Maître D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="apple-touch-icon" sizes="76x76" href="../../img/maitred.PNG">
+    <link rel="icon" type="image/png" href="../../img/maitred.PNG">
+    <style>
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: #fff;
+            font-family: Inter;
+        }
+
+        header {
+            padding: 2rem;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #d4af37;
+        }
+
+        button {
+            background: #d4af37;
+            border: none;
+            padding: .7rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        /* ================= TABLE RESPONSIVE ================= */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #222;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            color: #aaa;
+            font-size: .85rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        td img {
+            width: 70px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .truncate {
+            max-width: 160px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .actions i {
+            cursor: pointer;
+            margin-right: 14px;
+            font-size: 1.05rem;
+        }
+
+        .actions i:hover {
+            color: #d4af37;
+        }
+
+        /* ================= MODAL ================= */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #121212;
+            border-radius: 18px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .modal-box h2 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .modal-box input,
+        .modal-box textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #222;
+            color: #fff;
+            padding: .8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* ================= ICON PICKER ================= */
+        .icon-picker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: .6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .icon-picker i {
+            padding: .7rem;
+            border-radius: 10px;
+            background: #1a1a1a;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #222;
+            transition: .25s;
+            font-size: 1.2rem;
+        }
+
+        .icon-picker i:hover {
+            color: #d4af37;
+            border-color: #d4af37;
+        }
+
+        .icon-picker i.selected {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-cancel {
+            background: #333;
+            color: #aaa;
+        }
+
+        /* ================= MOBILE POLISH ================= */
+        @media (max-width: 768px) {
+            header {
+                padding: 2rem;
+                border-bottom: 1px solid #222;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            main {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Services</h1>
+        <button onclick="openCreate()">+ Ajouter</button>
+    </header>
+
+    <main>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Icône</th>
+                        <th>Titre</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="servicesTable"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- ================= MODAL ================= -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2 id="modalTitle"></h2>
+
+            <input id="titleInput" placeholder="Titre">
+            <textarea id="descInput" rows="4" placeholder="Description"></textarea>
+
+            <div class="icon-picker" id="iconPicker"></div>
+
+            <input type="file" id="imgInput" accept="image/*">
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+                <button onclick="saveService()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getDatabase, ref, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+        initializeApp({
+            apiKey: "AIzaSyDE1C9ZckDH0qhTdUt7LpZ-DjXHZ5ypmbY",
+            authDomain: "barmaitred-fb7a6.firebaseapp.com",
+            databaseURL: "https://barmaitred-fb7a6-default-rtdb.firebaseio.com",
+            projectId: "barmaitred-fb7a6"
+        });
+
+        const auth = getAuth();
+        const db = getDatabase();
+        const cache = {};
+        let editId = null;
+        let selectedIcon = null;
+
+        const icons = [
+            "fa-martini-glass-citrus", "fa-champagne-glasses", "fa-user-tie",
+            "fa-users", "fa-star", "fa-wine-glass", "fa-cocktail",
+            "fa-glass-whiskey", "fa-music", "fa-gift",
+            "fa-crown", "fa-calendar-check", "fa-bell-concierge",
+            "fa-fire", "fa-heart", "fa-briefcase",
+            "fa-handshake", "fa-gem", "fa-microphone", "fa-camera"
+        ];
+
+        const iconPicker = document.getElementById("iconPicker");
+
+        icons.forEach(i => {
+            const el = document.createElement("i");
+            el.className = `fa-solid ${i}`;
+            el.onclick = () => {
+                document.querySelectorAll(".icon-picker i").forEach(x => x.classList.remove("selected"));
+                el.classList.add("selected");
+                selectedIcon = i;
+            };
+            iconPicker.appendChild(el);
+        });
+
+        onAuthStateChanged(auth, u => {
+            if (!u) location.href = "sign-in.html";
+            onValue(ref(db, "services"), snap => {
+                servicesTable.innerHTML = "";
+                snap.forEach(c => {
+                    cache[c.key] = c.val();
+                    servicesTable.innerHTML += `
+<tr>
+<td><img src="${c.val().image}"></td>
+<td><i class="fa-solid ${c.val().icon}" style="color:#d4af37"></i></td>
+<td class="truncate">${c.val().title}</td>
+<td class="truncate">${c.val().description}</td>
+<td class="actions">
+<i class="fa-solid fa-pen" onclick="openEdit('${c.key}')"></i>
+<i class="fa-solid fa-trash" onclick="deleteService('${c.key}')"></i>
+</td>
+</tr>`;
+                });
+            });
+        });
+
+        window.openCreate = () => {
+            editId = null;
+            selectedIcon = null;
+            document.querySelectorAll(".icon-picker i").forEach(i => i.classList.remove("selected"));
+            modalTitle.textContent = "Nouveau service";
+            titleInput.value = "";
+            descInput.value = "";
+            imgInput.value = "";
+            modal.classList.add("show");
+        };
+
+        window.openEdit = id => {
+            editId = id;
+            const s = cache[id];
+            titleInput.value = s.title;
+            descInput.value = s.description;
+            selectedIcon = s.icon;
+            document.querySelectorAll(".icon-picker i").forEach(i => {
+                i.classList.toggle("selected", i.classList.contains(s.icon));
+            });
+            modal.classList.add("show");
+        };
+
+        window.closeModal = () => modal.classList.remove("show");
+
+        window.deleteService = id =>
+            Swal.fire({ title: "Supprimer ?", showCancelButton: true })
+                .then(r => r.isConfirmed && remove(ref(db, "services/" + id)));
+
+        window.saveService = async () => {
+            if (!titleInput.value || !descInput.value || !selectedIcon) {
+                Swal.fire("Erreur", "Tous les champs sont requis", "error");
+                return;
+            }
+
+            let image = cache[editId]?.image || null;
+            const file = imgInput.files[0];
+
+            if (file) {
+                const f = new FormData();
+                f.append("file", file);
+                f.append("upload_preset", "unsigned-services");
+                const r = await fetch("https://api.cloudinary.com/v1_1/dapmaq9fv/image/upload", { method: "POST", body: f });
+                image = (await r.json()).secure_url;
+            }
+
+            const data = {
+                title: titleInput.value,
+                description: descInput.value,
+                icon: selectedIcon,
+                image
+            };
+
+            editId
+                ? update(ref(db, "services/" + editId), data)
+                : push(ref(db, "services"), { ...data, createdAt: Date.now() });
+
+            closeModal();
+        };
+    </script>
+
+</body>
+
+</html>
